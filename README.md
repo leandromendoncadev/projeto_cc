@@ -1,10 +1,10 @@
-# Patinhas Felizes 🐾
+# Patinhas Felizes Aula 🐾
 
 Landing page de um petshop fictício. Projeto de estudo de um curso sobre o Claude, feito com Next.js 16, TypeScript e Tailwind CSS.
 
 ## Sobre o projeto
 
-É um site front-end de página única (landing page institucional), sem banco de dados, autenticação ou API própria. O contato acontece por um link para o WhatsApp.
+É um site front-end de página única (landing page institucional), sem banco de dados, autenticação ou API própria. O contato acontece pelo WhatsApp, por link direto ou pelo formulário, que abre a conversa com a mensagem preenchida.
 
 A página `/` tem:
 
@@ -12,10 +12,11 @@ A página `/` tem:
 - **Destaque inicial** com botões para agendar e ver os serviços
 - **Serviços:** banho e tosa, veterinário, rações e acessórios, hotel para pets
 - **Diferenciais** do atendimento
-- **Contato** com endereço, horário e botão de WhatsApp
+- **Depoimentos** (fictícios) de tutores, com nota em estrelas
+- **Contato** com endereço, horário, botão de WhatsApp e formulário validado
 - **Rodapé**
 
-O layout é responsivo e o conteúdo está em português (`pt-BR`). Nome, número, endereço e horário são fictícios e ficam em `lib/site.ts`; os textos das seções ficam nos próprios componentes, em `components/`.
+O layout é responsivo e o conteúdo está em português (`pt-BR`). Nome, número, endereço e horário são fictícios e ficam em `lib/site.ts`; os depoimentos ficam em `lib/testimonials.ts` e os demais textos das seções ficam nos próprios componentes, em `components/`.
 
 ## Tecnologias
 
@@ -30,7 +31,7 @@ O layout é responsivo e o conteúdo está em português (`pt-BR`). Nome, númer
 | Testes | Vitest, React Testing Library e jsdom |
 | Qualidade | ESLint |
 
-React Hook Form e Zod estão instalados, mas ainda não são usados no código.
+React Hook Form e Zod são usados no formulário de contato; o schema fica em `types/contact.ts`.
 
 ## Pré-requisitos
 
@@ -79,9 +80,9 @@ npm run test -- page
 app/              Rotas, layout e estilos globais (App Router)
 actions/          Server Actions (vazia por enquanto)
 components/       Seções da landing page
-components/ui/    Componentes do shadcn/ui (já inclui o Button)
-lib/              Helpers (cn()) e dados do petshop (site.ts)
-types/            Tipos e schemas Zod compartilhados (vazia por enquanto)
+components/ui/    Componentes do shadcn/ui (Button, Field, Input, Textarea etc.)
+lib/              Helpers (cn(), WhatsApp) e dados do petshop
+types/            Tipos e schemas Zod compartilhados
 public/           Arquivos estáticos
 __tests__/        Testes
 ```
