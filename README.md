@@ -2,7 +2,20 @@
 
 Landing page de um petshop fictício. Projeto de estudo de um curso sobre o Claude, feito com Next.js 16, TypeScript e Tailwind CSS.
 
-A página `/` tem cabeçalho, destaque inicial, serviços, diferenciais, contato por WhatsApp e rodapé. Nome, número, endereço e horário são fictícios e ficam em `lib/site.ts`.
+## Sobre o projeto
+
+É um site front-end de página única (landing page institucional), sem banco de dados, autenticação ou API própria. O contato acontece por um link para o WhatsApp.
+
+A página `/` tem:
+
+- **Cabeçalho** com navegação para as seções (oculta em telas pequenas)
+- **Destaque inicial** com botões para agendar e ver os serviços
+- **Serviços:** banho e tosa, veterinário, rações e acessórios, hotel para pets
+- **Diferenciais** do atendimento
+- **Contato** com endereço, horário e botão de WhatsApp
+- **Rodapé**
+
+O layout é responsivo e o conteúdo está em português (`pt-BR`). Nome, número, endereço e horário são fictícios e ficam em `lib/site.ts`; os textos das seções ficam nos próprios componentes, em `components/`.
 
 ## Tecnologias
 
@@ -11,6 +24,8 @@ A página `/` tem cabeçalho, destaque inicial, serviços, diferenciais, contato
 | Framework | Next.js 16 (App Router) e React 19 |
 | Linguagem | TypeScript 5 |
 | Estilo | Tailwind CSS 4 e shadcn/ui (preset `base-nova`, com Base UI) |
+| Ícones e fontes | Lucide e Geist (via `next/font`) |
+| Build | Turbopack |
 | Formulários e validação | React Hook Form e Zod |
 | Testes | Vitest, React Testing Library e jsdom |
 | Qualidade | ESLint |
@@ -25,6 +40,8 @@ React Hook Form e Zod estão instalados, mas ainda não são usados no código.
 ## Como rodar
 
 ```bash
+git clone https://github.com/leandromendoncadev/projeto_cc.git
+cd projeto_cc
 npm install
 npm run dev
 ```
