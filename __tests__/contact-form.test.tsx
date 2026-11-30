@@ -5,6 +5,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { ContactForm } from "@/components/contact/contact-form";
@@ -32,6 +33,22 @@ function submit() {
     screen.getByRole("button", { name: "Enviar pelo WhatsApp" }),
   );
 }
+
+test("mantém o envio desabilitado no HTML do servidor", () => {
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(<ContactForm />);
+
+  expect(container.querySelector("button")?.disabled).toBe(true);
+});
+
+test("habilita o envio depois de carregar no cliente", () => {
+  render(<ContactForm />);
+
+  const button = screen.getByRole<HTMLButtonElement>("button", {
+    name: "Enviar pelo WhatsApp",
+  });
+  expect(button.disabled).toBe(false);
+});
 
 test("mostra os erros e não abre o WhatsApp com campos inválidos", async () => {
   render(<ContactForm />);

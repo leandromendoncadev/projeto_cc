@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -24,12 +24,25 @@ import {
 
 const defaultValues: ContactValues = { name: "", petName: "", message: "" };
 
+// O valor não muda depois da hidratação, então não há o que assinar.
+const subscribeToNothing = () => () => {};
+
+/** `false` no HTML do servidor e `true` depois que o React assume a página. */
+function useIsHydrated() {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+}
+
 /**
  * Formulário de contato. O site não tem backend: ao enviar, abre o WhatsApp
  * com a mensagem preenchida, e o usuário confirma o envio por lá.
  */
 export function ContactForm() {
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const isHydrated = useIsHydrated();
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
     defaultValues,
@@ -114,10 +127,31 @@ export function ContactForm() {
           )}
         />
 
-        <Button type="submit" size="lg" className="h-12 rounded-full text-base">
+        {/* Desabilitado até a hidratação: antes dela, o navegador faria o envio
+            nativo e colocaria os dados na URL (também bloqueia o Enter). */}
+        <Button
+          type="submit"
+          size="lg"
+          disabled={!isHydrated}
+          className="h-12 rounded-full text-base"
+        >
           <Send aria-hidden="true" />
           Enviar pelo WhatsApp
         </Button>
+
+        <noscript>
+          <p className="text-sm text-muted-foreground">
+            Este formulário precisa de JavaScript.{" "}
+            <a
+              href={site.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              Falar direto no WhatsApp
+            </a>
+          </p>
+        </noscript>
 
         <p role="status" className="text-sm text-muted-foreground empty:hidden">
           {submittedUrl && (
