@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Patinhas Felizes | Petshop",
+  title: "Patinhas Felizes Aula | Petshop",
   description: "Banho, tosa, veterinário, rações e hotel para o seu pet.",
 };
 
